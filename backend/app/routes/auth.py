@@ -1,7 +1,7 @@
 from fastapi import APIRouter
 
-auth_router = APIRouter(prefix="/auth", tags=["AUTH"])
+router = APIRouter(prefix="/auth", tags=["AUTH"])
 
-@auth_router.get("/")
+@router.get("/")
 async def root():
     return {"message": "auth route"}
