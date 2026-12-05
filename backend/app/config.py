@@ -1,1 +1,1 @@
-# config env vars
+# validar env vars com pydantic-settings
