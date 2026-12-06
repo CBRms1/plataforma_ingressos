@@ -3,15 +3,10 @@ from fastapi import APIRouter, HTTPException
 from app.models import User
 from app.dependencies import DBSession
 from app.schemas.user import UserResponse, UserCreate
-from app.services import create_user, EmailAlreadyExists
+from app.schemas.login import Login, LoginResponse
+from app.services import create_user, EmailAlreadyExists, authenticate, UserNotFound
 
 router = APIRouter(prefix="/auth", tags=["AUTH"])
-
-@router.get("/")
-async def root(db: DBSession):
-    users = db.query(User).all()
-    print(users)
-    return {"message": "auth route"}
 
 @router.post("/create", response_model=UserResponse, status_code=201)
 async def create(data: UserCreate, db: DBSession):
@@ -22,3 +17,10 @@ async def create(data: UserCreate, db: DBSession):
             status_code=409,
             detail="já existe usuário com esse email"
         )
+        
+@router.post("/login", response_model=LoginResponse, status_code=200)
+async def login(data: Login, db: DBSession):
+    try:
+        return authenticate(db, data)
+    except UserNotFound:
+        raise HTTPException(status_code=401, detail="Crendenciais inválidas")
