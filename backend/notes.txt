@@ -1,5 +1,0 @@
-tabelas banco:
-users -> id, name, email, password, orders
-orders -> id, tickets, total_value, status (paid, expired, pendent), user_id
-tickets -> id, event_id, type (vip, common), order_id, value
-events -> id, title, desc, local, date, time
