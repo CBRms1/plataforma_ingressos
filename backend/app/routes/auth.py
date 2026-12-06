@@ -1,6 +1,5 @@
 from fastapi import APIRouter, HTTPException
 
-from app.models import User
 from app.dependencies import DBSession
 from app.schemas.user import UserResponse, UserCreate
 from app.schemas.login import Login, LoginResponse
